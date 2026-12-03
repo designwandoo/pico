@@ -10,7 +10,7 @@
   }
   try{
     var ck='content:cache',cv=localStorage.getItem(ck);
-    if(cv){var co=JSON.parse(cv);fixTips(co&&co.tips?co:(co&&co.data));localStorage.setItem(ck,JSON.stringify(co));}
+    if(cv){var co=JSON.parse(cv);var cd=co&&co.tips?co:(co&&co.data);fixTips(cd);if(cd&&cd.weeks)window.__wkContent=cd;localStorage.setItem(ck,JSON.stringify(co));}
   }catch(e){}
   try{
     var of=window.fetch;
@@ -21,7 +21,7 @@
       return p.then(function(r){
         if(!r.ok)return r;
         return r.clone().json().then(function(d){
-          fixTips(d);
+          fixTips(d);window.__wkContent=d;
           return new Response(JSON.stringify(d),{status:200,headers:{'Content-Type':'application/json'}});
         }).catch(function(){return r});
       });
@@ -38,7 +38,7 @@
     return s;
   }
   var css=document.createElement('style');
-  css.textContent='.news-title,.fourcut-title,.card-label,#wk-play .wkp-title{font-size:clamp(19px,6vw,24px)!important;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}.card-label{white-space:nowrap}#wk-play .wkp-title{white-space:nowrap;font-size:clamp(18px,5.4vw,22px)!important}.week-card .row-between{flex-wrap:wrap;row-gap:2px}.week-card .row-between>.hand{margin-left:auto;white-space:nowrap}.week-card .card-label::before,.book-card .card-label::before{content:"";display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.3 1.3-6.6-4.9-4.6 6.7-.8z%22 fill=%22%23F2C230%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}.bury-card,.toy-card,.word-label,.word-strip,.shorts-btn{display:none!important}.fourcut-wrap .archive-btn{display:flex!important;width:fit-content!important;margin:14px auto 0!important}#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
+  css.textContent='#wk-past{margin-top:14px}#wk-past .wkpast-btn{display:flex;margin:0 auto;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:3px solid #111;border-radius:999px;padding:8px 18px;box-shadow:3px 3px 0 #111;cursor:pointer}#wk-past .wkpast-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}#wk-past .wkpast-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid #111;border-radius:12px;padding:10px;cursor:pointer;color:#111;font-family:inherit}#wk-past .wkpast-tag{flex:none;font:700 15px Gaegu,cursive;background:#C9B6F2;border:2px solid #111;border-radius:999px;padding:2px 10px}#wk-past .wkpast-txt{flex:1;min-width:0;display:flex;flex-direction:column}#wk-past .wkpast-txt b{font:700 19px Gaegu,cursive}#wk-past .wkpast-txt small{font-size:13px;color:#555}#wk-past .wkpast-arr{flex:none;font-size:13px}#wk-past .wkpast-detail{border:2px dashed #111;border-top:0;border-radius:0 0 12px 12px;margin:-6px 4px 0;padding:14px 12px 10px;font-size:15px;line-height:1.55;background:#FBF5E6}#wk-past .wkpast-detail p{margin:0 0 8px}#wk-past .wkpast-detail ol{margin:0 0 8px;padding-left:1.3em}#wk-past .wkpast-detail b{font-weight:700}#wk-past .wkpast-safe{color:#7a2e22}.news-title,.fourcut-title,.card-label,#wk-play .wkp-title{font-size:clamp(19px,6vw,24px)!important;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}.card-label{white-space:nowrap}#wk-play .wkp-title{white-space:nowrap;font-size:clamp(18px,5.4vw,22px)!important}.week-card .row-between{flex-wrap:wrap;row-gap:2px}.week-card .row-between>.hand{margin-left:auto;white-space:nowrap}.week-card .card-label::before,.book-card .card-label::before{content:"";display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.3 1.3-6.6-4.9-4.6 6.7-.8z%22 fill=%22%23F2C230%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}.bury-card,.toy-card,.word-label,.word-strip,.shorts-btn{display:none!important}.fourcut-wrap .archive-btn{display:flex!important;width:fit-content!important;margin:14px auto 0!important}#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
   '#wk-play .wkp-head{display:flex;align-items:center;gap:8px;border-bottom:2px solid #111;padding-bottom:8px}'+
   '#wk-play .wkp-faces{display:flex;flex:none}#wk-play .wkp-faces img{width:30px;height:30px;border-radius:50%;border:2px solid #111;object-fit:cover;background:#fff}#wk-play .wkp-faces img+img{margin-left:-8px}'+
   '#wk-play .wkp-title{font-size:18px;flex:1}'+
@@ -48,6 +48,49 @@
   '#wk-play .wkp-row img{width:100%;aspect-ratio:1;border:2px solid #111;border-radius:8px;background:#fff}'+
   '#wk-play .wkp-btn{display:block;margin-top:12px;text-align:center;background:#6FB04A;color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:3px solid #111;border-radius:999px;padding:10px;box-shadow:3px 3px 0 #111}';
   document.head.appendChild(css);
+
+  /* 지난 놀이 모아보기 (이번 주 칸 맨 아래) */
+  var pastOpen=false,pastSel=-1;
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function pastWeeks(){
+    var c=window.__wkContent;if(!c||!Array.isArray(c.weeks))return[];
+    var t=todayStr();
+    return c.weeks.filter(function(w){return w&&w.play&&w.play.title&&(!w.start||w.start<=t)}).slice().reverse();
+  }
+  function buildPast(){
+    var list=pastWeeks();if(!list.length)return null;
+    var box=document.createElement('div');box.id='wk-past';
+    var h='<button type="button" class="wkpast-btn" aria-expanded="'+pastOpen+'">📚 지난 놀이 모아보기 ('+list.length+'개) '+(pastOpen?'▲':'▼')+'</button>';
+    if(pastOpen){
+      h+='<ul class="wkpast-list">'+list.map(function(w,i){
+        var p=w.play,open=i===pastSel;
+        var r='<li><button type="button" class="wkpast-row" data-i="'+i+'" aria-expanded="'+open+'"><span class="wkpast-tag">'+esc(p.field||'놀이')+'</span><span class="wkpast-txt"><b>'+esc(p.title)+'</b><small>'+esc(w.theme?w.theme+' 주 · ':'')+esc(p.age||'')+(p.time?' · '+esc(p.time):'')+'</small></span><span class="wkpast-arr">'+(open?'▲':'▼')+'</span></button>';
+        if(open){
+          r+='<div class="wkpast-detail">';
+          if(p.materials&&p.materials.length)r+='<p><b>준비물</b> '+p.materials.map(esc).join(' · ')+'</p>';
+          if(p.steps&&p.steps.length)r+='<ol>'+p.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>';
+          if(p.learn)r+='<p><b>이 놀이로 배워요</b> '+esc(p.learn)+'</p>';
+          if(p.safety)r+='<p class="wkpast-safe"><b>안전 한마디</b> '+esc(p.safety)+'</p>';
+          r+='</div>';
+        }
+        return r+'</li>';
+      }).join('')+'</ul>';
+    }
+    box.innerHTML=h;
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.classList.contains('wkpast-btn')){pastOpen=!pastOpen;pastSel=-1;}
+      else if(b.dataset.i!=null){var i=+b.dataset.i;pastSel=pastSel===i?-1:i;}
+      var old=document.getElementById('wk-past');var nb=buildPast();if(old&&nb)old.replaceWith(nb);
+    });
+    return box;
+  }
+  function placePast(){
+    var wc=document.querySelector('.week-card');if(!wc)return;
+    if(document.getElementById('wk-past'))return;
+    var b=buildPast();if(b)wc.appendChild(b);
+  }
   function place(){
     var n=document.querySelector('.news-card');
     if(!n)return;
@@ -56,6 +99,6 @@
     if(me)me.remove();
     n.insertAdjacentElement('afterend',build());
   }
-  new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
-  document.addEventListener('DOMContentLoaded',place);
+  new MutationObserver(function(){place();placePast();}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',function(){place();placePast();});
 })();
