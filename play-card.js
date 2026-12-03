@@ -4,7 +4,7 @@
   var PLAY_TIP='색칠놀이 해 보아요! 완두와 콩이랑 손가락으로 톡톡 칠해요. NEWS 아래 \'색칠하러 가기\'를 눌러 보세요 🎨';
   function fixTips(d){
     if(!d||!Array.isArray(d.tips))return d;
-    d.tips=d.tips.filter(function(t){return !BURY.test(t)&&t!==PLAY_TIP});
+    d.tips=d.tips.filter(function(t){return !BURY.test(t)&&t!==PLAY_TIP}).map(function(t){return t.replace(/'?4컷 모아보기'?/g,"'지난편 모아보기'")});
     d.tips.unshift(PLAY_TIP);
     return d;
   }
@@ -38,7 +38,7 @@
     return s;
   }
   var css=document.createElement('style');
-  css.textContent='.bury-card,.toy-card,.word-label,.word-strip{display:none!important}#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
+  css.textContent='.bury-card,.toy-card,.word-label,.word-strip,.shorts-btn{display:none!important}.fourcut-wrap .archive-btn{display:flex!important;width:fit-content!important;margin:14px auto 0!important}#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
   '#wk-play .wkp-head{display:flex;align-items:center;gap:8px;border-bottom:2px solid #111;padding-bottom:8px}'+
   '#wk-play .wkp-faces{display:flex;flex:none}#wk-play .wkp-faces img{width:34px;height:34px;border-radius:50%;border:2px solid #111;object-fit:cover;background:#fff}#wk-play .wkp-faces img+img{margin-left:-8px}'+
   '#wk-play .wkp-title{font-size:18px;flex:1}'+
