@@ -1,6 +1,17 @@
 (function(){
   /* 웹(카페24) 전용: 토닥토닥 코너(마음 묻기) 숨기기 + 관련 알림 빼기 */
   var BURY=/마음 묻|마음 정원|새싹|토닥토닥 코너|토닥토닥 마음/;
+  var PLAY_TIP='색칠놀이 해 보아요! 완두와 콩이랑 손가락으로 톡톡 칠해요. NEWS 아래 \'색칠하러 가기\'를 눌러 보세요 🎨';
+  function fixTips(d){
+    if(!d||!Array.isArray(d.tips))return d;
+    d.tips=d.tips.filter(function(t){return !BURY.test(t)&&t!==PLAY_TIP});
+    d.tips.unshift(PLAY_TIP);
+    return d;
+  }
+  try{
+    var ck='content:cache',cv=localStorage.getItem(ck);
+    if(cv){var co=JSON.parse(cv);fixTips(co&&co.tips?co:(co&&co.data));localStorage.setItem(ck,JSON.stringify(co));}
+  }catch(e){}
   try{
     var of=window.fetch;
     window.fetch=function(u,o){
@@ -10,7 +21,7 @@
       return p.then(function(r){
         if(!r.ok)return r;
         return r.clone().json().then(function(d){
-          if(d&&Array.isArray(d.tips))d.tips=d.tips.filter(function(t){return !BURY.test(t)});
+          fixTips(d);
           return new Response(JSON.stringify(d),{status:200,headers:{'Content-Type':'application/json'}});
         }).catch(function(){return r});
       });
