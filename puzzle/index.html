@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>명화 퍼즐 · 완두와 콩이</title>
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CNTZRNEQX0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CNTZRNEQX0');</script>
+<style>
+/* VOICE: 다정하고 놀이 같은, 아이 손가락에 맞는 큰 조각
+   IDEA: 미술관 액자 속 명화를 조각조각 나눠 손으로 밀어 맞추는 나무 퍼즐판
+   PICTURE: 명화 퍼즐판이 화면 대부분, 위에 그림·조각 수 고르기
+   COLOUR and TYPE: 크림 종이, 먹선, 완두콩 초록 + 크레파스 노랑 / 주아 + 고운돋움
+   LAYOUT: 그림 고르기 → 조각 수 → 퍼즐판 → 완성 카드 */
+:root{color-scheme:light;--bg:#FBF5E6;--ink:#2B2B2B;--card:#fffdf7;--line:#2B2B2B;--soft:#efe5cc;--pea:#6FB04A;--peaD:#3E7D2A;--sel:#F2C230;--blue:#005EDC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1000px;margin:0 auto;padding:14px max(3vw,12px) 32px}
+.home{display:inline-block;margin:0 0 10px;font:15px Jua,sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--card)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--pea);color:#fff;border:3px solid var(--line);border-radius:22px;padding:12px 18px;box-shadow:5px 5px 0 var(--line)}
+.faces{display:flex;flex:none}.faces img{width:46px;height:46px;border-radius:50%;border:3px solid var(--line);background:#fff;object-fit:cover}.faces img+img{margin-left:-12px}
+.top h1{font:30px/1.05 Jua,sans-serif;margin:0;text-shadow:2px 2px 0 var(--peaD)}
+.top p{margin:2px 0 0}
+h2{font:18px Jua,sans-serif;margin:14px 0 6px}
+.arts{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.arts button{flex:none;width:96px;scroll-snap-align:start;flex-direction:column;align-items:stretch;padding:6px;background:var(--card)}
+.arts img{width:100%;height:62px;object-fit:cover;border-radius:8px;border:2px solid var(--line);display:block}
+.arts span{font-size:13px;line-height:1.25;margin-top:4px;text-align:left}
+button{font:inherit;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:14px;min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on{background:var(--sel);color:#2B2B2B;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.counts{flex-wrap:nowrap;overflow-x:auto}.counts button{flex:none;min-width:52px;font:18px Jua,sans-serif;padding:6px 8px}
+.counts small{font:12px "Gowun Dodum",sans-serif;opacity:.7}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.bar b{font:20px Jua,sans-serif}
+.bar .tools{display:flex;gap:8px}
+.frame{background:#8a5a2b;padding:clamp(8px,2vw,16px);border-radius:16px;border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);margin:0 auto}
+.board{position:relative;width:100%;touch-action:none;background:#4a3016;border-radius:6px;overflow:hidden}
+.pc{position:absolute;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2px rgba(0,0,0,.25);transition:left .22s ease,top .22s ease,box-shadow .3s;cursor:grab;touch-action:none}
+.pc.sel{box-shadow:inset 0 0 0 4px var(--sel)!important;z-index:5}
+.pc.drag{transition:none;z-index:10;cursor:grabbing;box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 0 3px var(--sel)}
+.pc.ok{box-shadow:none;cursor:default}
+.pc.ok.flash{box-shadow:inset 0 0 0 4px #8CCB5E}
+.peek{position:absolute;inset:0;background-size:100% 100%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.peek.show{opacity:.92}
+.guide{display:flex;gap:10px;align-items:flex-start;margin-top:14px;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:10px 12px}
+.guide img{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);object-fit:cover;flex:none}
+.guide b{display:block;font:15px Jua,sans-serif;color:var(--peaD)}
+.note{font-size:13px;opacity:.75;margin:10px 0 0}
+footer{margin-top:24px;font-size:13px;opacity:.7;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(20,18,30,.6);display:none;place-items:center;padding:16px;z-index:50}
+.modal.show{display:grid}
+.sheet{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px;max-width:520px;width:100%;display:grid;gap:10px;text-align:center}
+.sheet img{width:100%;border-radius:10px;border:2px solid var(--line)}
+.sheet h3{font:26px Jua,sans-serif;margin:0}
+.sheet .who{font:18px Jua,sans-serif}
+.sheet p{margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{background:var(--pea);color:#fff;font:18px Jua,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 처음 화면으로</a>
+<header class="top">
+  <div class="faces"><img src="../play/wandu.jpg" alt="완두"><img src="../play/kongi.jpg" alt="콩이"></div>
+  <div><h1>명화 퍼즐 놀이</h1><p>조각을 손으로 밀어서 그림을 맞춰 보세요</p></div>
+</header>
+
+<h2>1. 그림 고르기</h2>
+<div class="arts" id="arts" role="radiogroup" aria-label="그림 고르기"></div>
+
+<h2>2. 조각 수 고르기</h2>
+<div class="counts" id="counts" role="radiogroup" aria-label="조각 수"></div>
+
+<div class="bar"><b id="status">조각을 밀어서 바꿔 보세요</b>
+  <div class="tools"><button id="peek" aria-pressed="false">👀 정답 보기</button><button id="shuffle">🔀 다시 섞기</button></div>
+</div>
+<div class="frame" id="frame"><div class="board" id="board"><div class="peek" id="peekImg"></div></div></div>
+
+<div class="guide"><img id="gImg" alt=""><div><b id="gName"></b><span id="gText"></span></div></div>
+<p class="note">조각을 끌어서 다른 조각 위에 놓으면 자리가 바뀌어요. 톡 눌러서 고르고 다른 조각을 톡 눌러도 돼요. 맞는 자리에 들어간 조각은 그대로 붙어 있어요.</p>
+<footer>그림: 작가가 세상을 떠난 지 70년이 넘어 누구나 쓸 수 있는 명화 (에르미타주 미술관 소장품 사진, CC0)<br>© 디자인완두 · 완두와 콩이</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <h3 id="mt">와, 다 맞췄다!</h3>
+    <img id="doneImg" alt="">
+    <p class="who" id="doneWho"></p>
+    <p id="doneInfo"></p>
+    <p class="note" id="doneMoves"></p>
+    <div class="row"><button id="again">한 번 더</button><button class="big" id="next">다른 그림 →</button></div>
+  </div>
+</div>
+<script>
+{
+const ART=[
+ {id:'shishkin-forest',w:1000,h:677,title:'소나무 숲의 아침',artist:'이반 시시킨',year:'1889년',guide:'콩이',talk:'숲속에 아기곰들이 있어! 몇 마리인지 세어 볼까?',info:'러시아의 숲을 사랑한 화가 시시킨이 그렸어요. 아침 안개 속에서 곰 가족이 놀고 있어요.'},
+ {id:'monet-poppy',w:1000,h:648,title:'양귀비 들판',artist:'클로드 모네',year:'1887년 무렵',guide:'완두',talk:'빨간 꽃이 가득한 들판이야. 바람이 솔솔 부는 것 같아!',info:'모네는 햇빛과 바람에 따라 바뀌는 색을 그린 화가예요. 들판 가득 빨간 양귀비꽃이 피었어요.'},
+ {id:'gogh-lilac',w:1000,h:792,title:'라일락 덤불',artist:'빈센트 반 고흐',year:'1889년',guide:'콩이',talk:'붓으로 콕콕 찍은 것 같아. 꽃 냄새가 날 것 같아!',info:'고흐가 병원 정원에서 그린 라일락 덤불이에요. 굵은 붓 자국이 살아 움직이는 것 같아요.'},
+ {id:'renoir-fan',w:727,h:992,title:'부채를 든 소녀',artist:'오귀스트 르누아르',year:'1881년',guide:'완두',talk:'예쁜 부채를 들고 있어. 나도 부채 부쳐 보고 싶다!',info:'르누아르는 사람들의 행복한 얼굴을 따뜻한 색으로 그렸어요. 소녀가 커다란 부채를 들고 있어요.'},
+ {id:'rubens-rainbow',w:1000,h:658,title:'무지개가 있는 풍경',artist:'페테르 파울 루벤스',year:'1630년대',guide:'콩이',talk:'하늘에 무지개가 떴어! 양들도 있네, 음매~',info:'약 400년 전에 그린 그림이에요. 비가 그친 뒤 무지개 아래에서 사람들이 쉬고 있어요.'},
+ {id:'kandinsky-winter',w:1000,h:731,title:'겨울 풍경',artist:'바실리 칸딘스키',year:'1909년',guide:'완두',talk:'눈 덮인 마을인데 색깔이 알록달록해. 신기하다!',info:'칸딘스키는 색으로 마음을 표현한 화가예요. 하얀 눈길에 분홍, 파랑, 노랑이 숨어 있어요.'},
+ {id:'signac-harbour',w:1000,h:840,title:'마르세유 항구',artist:'폴 시냐크',year:'1906년',guide:'콩이',talk:'작은 점을 콕콕 찍어서 배를 그렸대. 점이 몇 개일까?',info:'시냐크는 작은 색 점을 하나하나 찍어 그림을 그렸어요. 항구에 커다란 돛단배가 떠 있어요.'},
+ {id:'pissarro-boulevard',w:1000,h:787,title:'파리 몽마르트르 거리',artist:'카미유 피사로',year:'1897년',guide:'완두',talk:'마차랑 사람들이 길에 가득해. 어디 가는 걸까?',info:'피사로가 호텔 창문에서 내려다본 파리의 큰길이에요. 마차와 사람들이 바쁘게 오가요.'}
+];
+const COUNTS=[4,6,9,12,16,20];
+const GRID={4:[2,2],6:[3,2],9:[3,3],12:[4,3],16:[4,4],20:[5,4]};
+const FACE={완두:'../play/wandu.jpg',콩이:'../play/kongi.jpg'};
+const $=id=>document.getElementById(id);
+let art=0,count=6,cols,rows,pos=[],els=[],moves=0,sel=-1,done=false;
+
+$('arts').innerHTML=ART.map((a,i)=>`<button role="radio" data-i="${i}"><img src="art/${a.id}-s.jpg" alt=""><span>${a.title}</span></button>`).join('');
+$('counts').innerHTML=COUNTS.map(n=>`<button role="radio" data-n="${n}">${n}<small>조각</small></button>`).join('');
+$('arts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){art=+b.dataset.i;start();}});
+function toBoard(){const r=$('frame').getBoundingClientRect();if(r.bottom>window.innerHeight)$('frame').scrollIntoView({behavior:'smooth',block:'end'});}
+$('counts').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){count=+b.dataset.n;start();toBoard();}});
+$('shuffle').onclick=()=>start();
+$('again').onclick=()=>{$('modal').classList.remove('show');start();};
+$('next').onclick=()=>{$('modal').classList.remove('show');art=(art+1)%ART.length;start();$('frame').scrollIntoView({block:'center'});};
+const peekBtn=$('peek');
+peekBtn.onclick=()=>{const on=!$('peekImg').classList.contains('show');$('peekImg').classList.toggle('show',on);peekBtn.setAttribute('aria-pressed',on);peekBtn.classList.toggle('on',on);};
+
+function mark(){
+  for(const b of $('arts').children){const on=+b.dataset.i===art;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);}
+  for(const b of $('counts').children){const on=+b.dataset.n===count;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);}
+}
+function layout(){
+  const a=ART[art],board=$('board'),frame=$('frame');
+  const maxH=Math.max(260,window.innerHeight-220);
+  frame.style.width='min(100%,'+Math.round(maxH*a.w/a.h+40)+'px)';
+  board.style.aspectRatio=a.w+'/'+a.h;
+  for(let i=0;i<els.length;i++)place(i);
+}
+function place(i){
+  const s=pos[i],c=s%cols,r=Math.floor(s/cols);
+  els[i].style.left=(c*100/cols)+'%';els[i].style.top=(r*100/rows)+'%';
+}
+function start(){
+  const a=ART[art];[cols,rows]=GRID[count];if(a.h>a.w)[cols,rows]=[rows,cols];
+  const n=cols*rows;moves=0;sel=-1;done=false;
+  const p=[...Array(n).keys()];
+  do{for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];}}while(p.filter((v,i)=>v===i).length>Math.floor(n/4)||p.every((v,i)=>v===i));
+  pos=p;
+  const board=$('board');board.querySelectorAll('.pc').forEach(e=>e.remove());
+  $('peekImg').style.backgroundImage=`url(art/${a.id}.jpg)`;
+  els=[];
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');d.className='pc';d.dataset.i=i;
+    const c=i%cols,r=Math.floor(i/cols);
+    d.style.width=(100/cols)+'%';d.style.height=(100/rows)+'%';
+    d.style.backgroundImage=`url(art/${a.id}.jpg)`;
+    d.style.backgroundSize=`${cols*100}% ${rows*100}%`;
+    d.style.backgroundPosition=`${cols>1?c*100/(cols-1):0}% ${rows>1?r*100/(rows-1):0}%`;
+    board.appendChild(d);els.push(d);
+  }
+  els.forEach((d,i)=>{if(pos[i]===i)d.classList.add('ok');});
+  mark();layout();status();
+  $('gImg').src=FACE[a.guide];$('gName').textContent=a.guide+'가 말해요';$('gText').textContent=a.talk;
+}
+function status(){const n=els.length,ok=pos.filter((v,i)=>v===i).length;$('status').textContent=`${ART[art].title} · ${ok}/${n} 맞았어요`;}
+function pieceAtSlot(s){return pos.indexOf(s);}
+function swap(i,j){
+  if(i===j||i<0||j<0)return;
+  [pos[i],pos[j]]=[pos[j],pos[i]];moves++;
+  place(i);place(j);
+  for(const k of [i,j])if(pos[k]===k){els[k].classList.add('ok','flash');setTimeout(()=>els[k].classList.remove('flash'),500);}
+  status();check();
+}
+function check(){
+  if(done||!pos.every((v,i)=>v===i))return;done=true;
+  const a=ART[art];
+  setTimeout(()=>{
+    $('doneImg').src=`art/${a.id}.jpg`;$('doneWho').textContent=`${a.artist} 「${a.title}」 ${a.year}`;
+    $('doneInfo').textContent=a.info;$('doneMoves').textContent=`${els.length}조각을 ${moves}번 만에 맞췄어요!`;
+    $('modal').classList.add('show');
+    try{gtag('event','puzzle_done',{art:a.id,pieces:els.length});}catch(e){}
+  },450);
+}
+// 끌어서 바꾸기 + 톡톡 바꾸기
+let drag=null;
+$('board').addEventListener('pointerdown',e=>{
+  const d=e.target.closest('.pc');if(!d||d.classList.contains('ok')||done)return;
+  e.preventDefault();
+  drag={i:+d.dataset.i,x:e.clientX,y:e.clientY,moved:false,id:e.pointerId};
+  d.setPointerCapture(e.pointerId);
+});
+$('board').addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)>8){drag.moved=true;els[drag.i].classList.add('drag');if(sel>=0){els[sel].classList.remove('sel');sel=-1;}}
+  if(drag.moved)els[drag.i].style.transform=`translate(${dx}px,${dy}px)`;
+});
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=els[drag.i];
+  if(drag.moved){
+    d.classList.remove('drag');d.style.transform='';
+    const r=$('board').getBoundingClientRect();
+    const c=Math.floor((e.clientX-r.left)/r.width*cols),rr=Math.floor((e.clientY-r.top)/r.height*rows);
+    if(c>=0&&c<cols&&rr>=0&&rr<rows){const j=pieceAtSlot(rr*cols+c);if(j>=0&&!els[j].classList.contains('ok'))swap(drag.i,j);}
+  }else{
+    if(sel<0){sel=drag.i;d.classList.add('sel');}
+    else if(sel===drag.i){d.classList.remove('sel');sel=-1;}
+    else{els[sel].classList.remove('sel');const a=sel;sel=-1;swap(a,drag.i);}
+  }
+  drag=null;
+}
+$('board').addEventListener('pointerup',endDrag);
+$('board').addEventListener('pointercancel',e=>{if(drag){els[drag.i].classList.remove('drag');els[drag.i].style.transform='';drag=null;}});
+window.addEventListener('resize',layout);
+start();
+}
+</script>
+</body>
+</html>

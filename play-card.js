@@ -39,15 +39,15 @@
     return s;
   }
   var css=document.createElement('style');
-  css.textContent='#wk-friend{text-wrap:balance;word-break:keep-all;margin:8px auto 0;max-width:30em;text-align:center;font-size:15px;line-height:1.6;color:#333;background:#fff;border:2px dashed #111;border-radius:14px;padding:12px 16px}#wk-stamp-note{margin:10px 0 0;text-align:center;font-size:15px;color:#444}#wk-past .wkpast-pages{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}#wk-past .wkpast-pages button{min-width:40px;height:40px;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:2px solid #111;border-radius:10px;cursor:pointer}#wk-past .wkpast-pages button.on{background:#F2C230;box-shadow:2px 2px 0 #111}#wk-past .wkpast-pages button:disabled{opacity:.3;cursor:default}#wk-past{margin-top:14px}#wk-past .wkpast-btn{display:flex;margin:0 auto;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:3px solid #111;border-radius:999px;padding:8px 18px;box-shadow:3px 3px 0 #111;cursor:pointer}#wk-past .wkpast-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}#wk-past .wkpast-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid #111;border-radius:12px;padding:10px;cursor:pointer;color:#111;font-family:inherit}#wk-past .wkpast-tag{flex:none;font:700 15px Gaegu,cursive;background:#C9B6F2;border:2px solid #111;border-radius:999px;padding:2px 10px}#wk-past .wkpast-txt{flex:1;min-width:0;display:flex;flex-direction:column}#wk-past .wkpast-txt b{font:700 19px Gaegu,cursive}#wk-past .wkpast-txt small{font-size:13px;color:#555}#wk-past .wkpast-arr{flex:none;font-size:13px}#wk-past .wkpast-detail{border:2px dashed #111;border-top:0;border-radius:0 0 12px 12px;margin:-6px 4px 0;padding:14px 12px 10px;font-size:15px;line-height:1.55;background:#FBF5E6}#wk-past .wkpast-detail p{margin:0 0 8px}#wk-past .wkpast-detail ol{margin:0 0 8px;padding-left:1.3em}#wk-past .wkpast-detail b{font-weight:700}#wk-past .wkpast-safe{color:#7a2e22}.news-title,.fourcut-title,.card-label,#wk-play .wkp-title{font-size:clamp(19px,6vw,24px)!important;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}.card-label{white-space:nowrap}#wk-play .wkp-title{white-space:nowrap;font-size:clamp(18px,5.4vw,22px)!important}.week-card .row-between{flex-wrap:wrap;row-gap:2px}.week-card .row-between>.hand{margin-left:auto;white-space:nowrap}.week-card .card-label::before,.book-card .card-label::before{content:"";display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.3 1.3-6.6-4.9-4.6 6.7-.8z%22 fill=%22%23F2C230%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}.bury-card,.toy-card,.word-label,.word-strip,.shorts-btn{display:none!important}.fourcut-wrap .archive-btn{display:flex!important;width:fit-content!important;margin:14px auto 0!important}#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
-  '#wk-play .wkp-head{display:flex;align-items:center;gap:8px;border-bottom:2px solid #111;padding-bottom:8px}'+
+  css.textContent='#wk-puzzle .wkp-row img{object-fit:cover}#wk-puzzle .wkp-btn{background:#E8B64C;color:#2B2B2B}#wk-friend{text-wrap:balance;word-break:keep-all;margin:8px auto 0;max-width:30em;text-align:center;font-size:15px;line-height:1.6;color:#333;background:#fff;border:2px dashed #111;border-radius:14px;padding:12px 16px}#wk-stamp-note{margin:10px 0 0;text-align:center;font-size:15px;color:#444}#wk-past .wkpast-pages{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}#wk-past .wkpast-pages button{min-width:40px;height:40px;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:2px solid #111;border-radius:10px;cursor:pointer}#wk-past .wkpast-pages button.on{background:#F2C230;box-shadow:2px 2px 0 #111}#wk-past .wkpast-pages button:disabled{opacity:.3;cursor:default}#wk-past{margin-top:14px}#wk-past .wkpast-btn{display:flex;margin:0 auto;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:3px solid #111;border-radius:999px;padding:8px 18px;box-shadow:3px 3px 0 #111;cursor:pointer}#wk-past .wkpast-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}#wk-past .wkpast-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid #111;border-radius:12px;padding:10px;cursor:pointer;color:#111;font-family:inherit}#wk-past .wkpast-tag{flex:none;font:700 15px Gaegu,cursive;background:#C9B6F2;border:2px solid #111;border-radius:999px;padding:2px 10px}#wk-past .wkpast-txt{flex:1;min-width:0;display:flex;flex-direction:column}#wk-past .wkpast-txt b{font:700 19px Gaegu,cursive}#wk-past .wkpast-txt small{font-size:13px;color:#555}#wk-past .wkpast-arr{flex:none;font-size:13px}#wk-past .wkpast-detail{border:2px dashed #111;border-top:0;border-radius:0 0 12px 12px;margin:-6px 4px 0;padding:14px 12px 10px;font-size:15px;line-height:1.55;background:#FBF5E6}#wk-past .wkpast-detail p{margin:0 0 8px}#wk-past .wkpast-detail ol{margin:0 0 8px;padding-left:1.3em}#wk-past .wkpast-detail b{font-weight:700}#wk-past .wkpast-safe{color:#7a2e22}.news-title,.fourcut-title,.card-label,#wk-play .wkp-title,#wk-puzzle .wkp-title{font-size:clamp(19px,6vw,24px)!important;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}.card-label{white-space:nowrap}#wk-play .wkp-title,#wk-puzzle .wkp-title{white-space:nowrap;font-size:clamp(18px,5.4vw,22px)!important}.week-card .row-between{flex-wrap:wrap;row-gap:2px}.week-card .row-between>.hand{margin-left:auto;white-space:nowrap}.week-card .card-label::before,.book-card .card-label::before{content:"";display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.3 1.3-6.6-4.9-4.6 6.7-.8z%22 fill=%22%23F2C230%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}.bury-card,.toy-card,.word-label,.word-strip,.shorts-btn{display:none!important}.fourcut-wrap .archive-btn{display:flex!important;width:fit-content!important;margin:14px auto 0!important}#wk-play,#wk-puzzle{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
+  '#wk-play .wkp-head,#wk-puzzle .wkp-head{display:flex;align-items:center;gap:8px;border-bottom:2px solid #111;padding-bottom:8px}'+
   '#wk-play .wkp-faces{display:flex;flex:none}#wk-play .wkp-faces img{width:30px;height:30px;border-radius:50%;border:2px solid #111;object-fit:cover;background:#fff}#wk-play .wkp-faces img+img{margin-left:-8px}'+
-  '#wk-play .wkp-title{font-size:18px;flex:1}'+
-  '#wk-play .wkp-new{background:#E5483A;color:#fff;font-size:12px;font-weight:700;border:2px solid #111;border-radius:99px;padding:1px 8px}'+
-  '#wk-play .wkp-text{margin:10px 0 8px;font-size:15px;line-height:1.5}'+
-  '#wk-play .wkp-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}'+
-  '#wk-play .wkp-row img{width:100%;aspect-ratio:1;border:2px solid #111;border-radius:8px;background:#fff}'+
-  '#wk-play .wkp-btn{display:block;margin-top:12px;text-align:center;background:#6FB04A;color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:3px solid #111;border-radius:999px;padding:10px;box-shadow:3px 3px 0 #111}';
+  '#wk-play .wkp-title,#wk-puzzle .wkp-title{font-size:18px;flex:1}'+
+  '#wk-play .wkp-new,#wk-puzzle .wkp-new{background:#E5483A;color:#fff;font-size:12px;font-weight:700;border:2px solid #111;border-radius:99px;padding:1px 8px}'+
+  '#wk-play .wkp-text,#wk-puzzle .wkp-text{margin:10px 0 8px;font-size:15px;line-height:1.5}'+
+  '#wk-play .wkp-row,#wk-puzzle .wkp-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}'+
+  '#wk-play .wkp-row img,#wk-puzzle .wkp-row img{width:100%;aspect-ratio:1;border:2px solid #111;border-radius:8px;background:#fff}'+
+  '#wk-play .wkp-btn,#wk-puzzle .wkp-btn{display:block;margin-top:12px;text-align:center;background:#6FB04A;color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:3px solid #111;border-radius:999px;padding:10px;box-shadow:3px 3px 0 #111}';
   document.head.appendChild(css);
 
   /* 지난 놀이 모아보기 (이번 주 칸 맨 아래) */
@@ -110,6 +110,21 @@
     var d=document.createElement('p');d.id='wk-friend';d.textContent=FRIEND;
     f.insertAdjacentElement('beforebegin',d);
   }
+  function buildPuzzle(){
+    var s=document.createElement('section');s.id='wk-puzzle';
+    var A=['shishkin-forest','monet-poppy','kandinsky-winter','signac-harbour'];
+    s.innerHTML='<div class="wkp-head"><b class="wkp-title">명화 퍼즐 놀이</b><span class="wkp-new">NEW</span></div>'+
+      '<p class="wkp-text">고흐, 모네 같은 화가의 명화를 손으로 밀어서 맞춰요. 4조각부터 20조각까지 골라요.</p>'+
+      '<a class="wkp-row" href="puzzle/" aria-label="명화 퍼즐 열기">'+A.map(function(a){return '<img src="puzzle/art/'+a+'-s.jpg" alt="">'}).join('')+'</a>'+
+      '<a class="wkp-btn" href="puzzle/">퍼즐 맞추러 가기 →</a>';
+    return s;
+  }
+  function placePuzzle(){
+    var c=document.getElementById('wk-play');if(!c)return;
+    var n=c.nextElementSibling;if(n&&n.id==='wk-puzzle')return;
+    var old=document.getElementById('wk-puzzle');if(old)old.remove();
+    c.insertAdjacentElement('afterend',buildPuzzle());
+  }
   function place(){
     var n=document.querySelector('.news-card');
     if(!n)return;
@@ -118,6 +133,6 @@
     if(me)me.remove();
     n.insertAdjacentElement('afterend',build());
   }
-  new MutationObserver(function(){place();placeNote();placePast();placeFriend();}).observe(document.documentElement,{childList:true,subtree:true});
-  document.addEventListener('DOMContentLoaded',function(){place();placeNote();placePast();placeFriend();});
+  new MutationObserver(function(){place();placePuzzle();placeNote();placePast();placeFriend();}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',function(){place();placePuzzle();placeNote();placePast();placeFriend();});
 })();
