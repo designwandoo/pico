@@ -1,11 +1,12 @@
 (function(){
   /* 웹(카페24) 전용: 토닥토닥 코너(마음 묻기) 숨기기 + 관련 알림 빼기 */
   var BURY=/마음 묻|마음 정원|새싹|토닥토닥 코너|토닥토닥 마음|피코 한마디/;
+  var FRIEND='피코는 완두와 콩이의 친구예요. 호기심 많은 꼬마 과학자 피코가 하늘을 날아다니며 남매랑 같이 놀아요.';
   var PLAY_TIP='색칠놀이 해 보아요! 완두와 콩이랑 손가락으로 톡톡 칠해요. NEWS 아래 \'색칠하러 가기\'를 눌러 보세요 🎨';
   function fixTips(d){
     if(!d||!Array.isArray(d.tips))return d;
     d.tips=d.tips.filter(function(t){return !BURY.test(t)&&t!==PLAY_TIP}).map(function(t){return t.replace(/'?4컷 모아보기'?/g,"'지난편 모아보기'")});
-    d.tips.unshift(PLAY_TIP);
+    d.tips=d.tips.filter(function(t){return t!==FRIEND});d.tips.unshift(PLAY_TIP);d.tips.splice(1,0,FRIEND);
     return d;
   }
   try{
@@ -38,7 +39,7 @@
     return s;
   }
   var css=document.createElement('style');
-  css.textContent='#wk-stamp-note{margin:10px 0 0;text-align:center;font-size:15px;color:#444}#wk-past .wkpast-pages{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}#wk-past .wkpast-pages button{min-width:40px;height:40px;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:2px solid #111;border-radius:10px;cursor:pointer}#wk-past .wkpast-pages button.on{background:#F2C230;box-shadow:2px 2px 0 #111}#wk-past .wkpast-pages button:disabled{opacity:.3;cursor:default}#wk-past{margin-top:14px}#wk-past .wkpast-btn{display:flex;margin:0 auto;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:3px solid #111;border-radius:999px;padding:8px 18px;box-shadow:3px 3px 0 #111;cursor:pointer}#wk-past .wkpast-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}#wk-past .wkpast-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid #111;border-radius:12px;padding:10px;cursor:pointer;color:#111;font-family:inherit}#wk-past .wkpast-tag{flex:none;font:700 15px Gaegu,cursive;background:#C9B6F2;border:2px solid #111;border-radius:999px;padding:2px 10px}#wk-past .wkpast-txt{flex:1;min-width:0;display:flex;flex-direction:column}#wk-past .wkpast-txt b{font:700 19px Gaegu,cursive}#wk-past .wkpast-txt small{font-size:13px;color:#555}#wk-past .wkpast-arr{flex:none;font-size:13px}#wk-past .wkpast-detail{border:2px dashed #111;border-top:0;border-radius:0 0 12px 12px;margin:-6px 4px 0;padding:14px 12px 10px;font-size:15px;line-height:1.55;background:#FBF5E6}#wk-past .wkpast-detail p{margin:0 0 8px}#wk-past .wkpast-detail ol{margin:0 0 8px;padding-left:1.3em}#wk-past .wkpast-detail b{font-weight:700}#wk-past .wkpast-safe{color:#7a2e22}.news-title,.fourcut-title,.card-label,#wk-play .wkp-title{font-size:clamp(19px,6vw,24px)!important;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}.card-label{white-space:nowrap}#wk-play .wkp-title{white-space:nowrap;font-size:clamp(18px,5.4vw,22px)!important}.week-card .row-between{flex-wrap:wrap;row-gap:2px}.week-card .row-between>.hand{margin-left:auto;white-space:nowrap}.week-card .card-label::before,.book-card .card-label::before{content:"";display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.3 1.3-6.6-4.9-4.6 6.7-.8z%22 fill=%22%23F2C230%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}.bury-card,.toy-card,.word-label,.word-strip,.shorts-btn{display:none!important}.fourcut-wrap .archive-btn{display:flex!important;width:fit-content!important;margin:14px auto 0!important}#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
+  css.textContent='#wk-friend{text-wrap:balance;word-break:keep-all;margin:8px auto 0;max-width:30em;text-align:center;font-size:15px;line-height:1.6;color:#333;background:#fff;border:2px dashed #111;border-radius:14px;padding:12px 16px}#wk-stamp-note{margin:10px 0 0;text-align:center;font-size:15px;color:#444}#wk-past .wkpast-pages{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}#wk-past .wkpast-pages button{min-width:40px;height:40px;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:2px solid #111;border-radius:10px;cursor:pointer}#wk-past .wkpast-pages button.on{background:#F2C230;box-shadow:2px 2px 0 #111}#wk-past .wkpast-pages button:disabled{opacity:.3;cursor:default}#wk-past{margin-top:14px}#wk-past .wkpast-btn{display:flex;margin:0 auto;font:700 18px Gaegu,cursive;background:#fff;color:#111;border:3px solid #111;border-radius:999px;padding:8px 18px;box-shadow:3px 3px 0 #111;cursor:pointer}#wk-past .wkpast-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}#wk-past .wkpast-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid #111;border-radius:12px;padding:10px;cursor:pointer;color:#111;font-family:inherit}#wk-past .wkpast-tag{flex:none;font:700 15px Gaegu,cursive;background:#C9B6F2;border:2px solid #111;border-radius:999px;padding:2px 10px}#wk-past .wkpast-txt{flex:1;min-width:0;display:flex;flex-direction:column}#wk-past .wkpast-txt b{font:700 19px Gaegu,cursive}#wk-past .wkpast-txt small{font-size:13px;color:#555}#wk-past .wkpast-arr{flex:none;font-size:13px}#wk-past .wkpast-detail{border:2px dashed #111;border-top:0;border-radius:0 0 12px 12px;margin:-6px 4px 0;padding:14px 12px 10px;font-size:15px;line-height:1.55;background:#FBF5E6}#wk-past .wkpast-detail p{margin:0 0 8px}#wk-past .wkpast-detail ol{margin:0 0 8px;padding-left:1.3em}#wk-past .wkpast-detail b{font-weight:700}#wk-past .wkpast-safe{color:#7a2e22}.news-title,.fourcut-title,.card-label,#wk-play .wkp-title{font-size:clamp(19px,6vw,24px)!important;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}.card-label{white-space:nowrap}#wk-play .wkp-title{white-space:nowrap;font-size:clamp(18px,5.4vw,22px)!important}.week-card .row-between{flex-wrap:wrap;row-gap:2px}.week-card .row-between>.hand{margin-left:auto;white-space:nowrap}.week-card .card-label::before,.book-card .card-label::before{content:"";display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.3 1.3-6.6-4.9-4.6 6.7-.8z%22 fill=%22%23F2C230%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}.bury-card,.toy-card,.word-label,.word-strip,.shorts-btn{display:none!important}.fourcut-wrap .archive-btn{display:flex!important;width:fit-content!important;margin:14px auto 0!important}#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
   '#wk-play .wkp-head{display:flex;align-items:center;gap:8px;border-bottom:2px solid #111;padding-bottom:8px}'+
   '#wk-play .wkp-faces{display:flex;flex:none}#wk-play .wkp-faces img{width:30px;height:30px;border-radius:50%;border:2px solid #111;object-fit:cover;background:#fff}#wk-play .wkp-faces img+img{margin-left:-8px}'+
   '#wk-play .wkp-title{font-size:18px;flex:1}'+
@@ -102,6 +103,13 @@
     var p=document.createElement('p');p.id='wk-stamp-note';p.textContent='놀이 한 가지를 하고 도장을 찍어 보아요.';
     btn.insertAdjacentElement('afterend',p);
   }
+  function placeFriend(){
+    var f=document.querySelector('footer.footer');if(!f)return;
+    var p=f.previousElementSibling;if(p&&p.id==='wk-friend')return;
+    var old=document.getElementById('wk-friend');if(old)old.remove();
+    var d=document.createElement('p');d.id='wk-friend';d.textContent=FRIEND;
+    f.insertAdjacentElement('beforebegin',d);
+  }
   function place(){
     var n=document.querySelector('.news-card');
     if(!n)return;
@@ -110,6 +118,6 @@
     if(me)me.remove();
     n.insertAdjacentElement('afterend',build());
   }
-  new MutationObserver(function(){place();placeNote();placePast();}).observe(document.documentElement,{childList:true,subtree:true});
-  document.addEventListener('DOMContentLoaded',function(){place();placeNote();placePast();});
+  new MutationObserver(function(){place();placeNote();placePast();placeFriend();}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',function(){place();placeNote();placePast();placeFriend();});
 })();
