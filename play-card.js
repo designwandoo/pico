@@ -1,0 +1,33 @@
+(function(){
+  var THUMBS=['mitten','snowman','rabbit','train'];
+  function build(){
+    var s=document.createElement('section');s.id='wk-play';
+    var tf='';try{tf=getComputedStyle(document.querySelector('.news-title')).fontFamily}catch(e){}
+    s.innerHTML='<div class="wkp-head"><span class="wkp-faces"><img src="play/wandu.jpg" alt=""><img src="play/kongi.jpg" alt=""></span><b class="wkp-title"'+(tf?' style="font-family:'+tf.replace(/"/g,"'")+'"':'')+'>완두와 콩이 색칠 놀이터</b><span class="wkp-new">NEW</span></div>'+
+      '<p class="wkp-text">아이랑 같이 손가락으로 톡! 칠해 보세요. 도안이 계속 올라와요.</p>'+
+      '<a class="wkp-row" href="play/" aria-label="색칠 놀이터 열기">'+THUMBS.map(function(t){return '<img src="play/svg/'+t+'.svg" alt="">'}).join('')+'</a>'+
+      '<a class="wkp-btn" href="play/">색칠하러 가기 →</a>';
+    return s;
+  }
+  var css=document.createElement('style');
+  css.textContent='#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
+  '#wk-play .wkp-head{display:flex;align-items:center;gap:8px;border-bottom:2px solid #111;padding-bottom:8px}'+
+  '#wk-play .wkp-faces{display:flex;flex:none}#wk-play .wkp-faces img{width:34px;height:34px;border-radius:50%;border:2px solid #111;object-fit:cover;background:#fff}#wk-play .wkp-faces img+img{margin-left:-8px}'+
+  '#wk-play .wkp-title{font-size:18px;flex:1}'+
+  '#wk-play .wkp-new{background:#E5483A;color:#fff;font-size:12px;font-weight:700;border:2px solid #111;border-radius:99px;padding:1px 8px}'+
+  '#wk-play .wkp-text{margin:10px 0 8px;font-size:15px;line-height:1.5}'+
+  '#wk-play .wkp-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}'+
+  '#wk-play .wkp-row img{width:100%;aspect-ratio:1;border:2px solid #111;border-radius:8px;background:#fff}'+
+  '#wk-play .wkp-btn{display:block;margin-top:12px;text-align:center;background:#6FB04A;color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:3px solid #111;border-radius:999px;padding:10px;box-shadow:3px 3px 0 #111}';
+  document.head.appendChild(css);
+  function place(){
+    var n=document.querySelector('.news-card');
+    if(!n)return;
+    var me=document.getElementById('wk-play');
+    if(me&&me.previousElementSibling===n)return;
+    if(me)me.remove();
+    n.insertAdjacentElement('afterend',build());
+  }
+  new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',place);
+})();
