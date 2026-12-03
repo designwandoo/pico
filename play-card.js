@@ -1,4 +1,21 @@
 (function(){
+  /* 웹(카페24) 전용: 토닥토닥 코너(마음 묻기) 숨기기 + 관련 알림 빼기 */
+  var BURY=/마음 묻|마음 정원|새싹|토닥토닥 코너|토닥토닥 마음/;
+  try{
+    var of=window.fetch;
+    window.fetch=function(u,o){
+      var url=typeof u==='string'?u:(u&&u.url)||'';
+      var p=of.apply(this,arguments);
+      if(url.indexOf('content.json')<0)return p;
+      return p.then(function(r){
+        if(!r.ok)return r;
+        return r.clone().json().then(function(d){
+          if(d&&Array.isArray(d.tips))d.tips=d.tips.filter(function(t){return !BURY.test(t)});
+          return new Response(JSON.stringify(d),{status:200,headers:{'Content-Type':'application/json'}});
+        }).catch(function(){return r});
+      });
+    };
+  }catch(e){}
   var THUMBS=['mitten','snowman','rabbit','train'];
   function build(){
     var s=document.createElement('section');s.id='wk-play';
@@ -10,7 +27,7 @@
     return s;
   }
   var css=document.createElement('style');
-  css.textContent='#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
+  css.textContent='.bury-card{display:none!important}#wk-play{background:#fff;border:3px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:12px 14px 14px;margin:0;font-family:"Gowun Dodum",system-ui,sans-serif;color:#2B2B2B}'+
   '#wk-play .wkp-head{display:flex;align-items:center;gap:8px;border-bottom:2px solid #111;padding-bottom:8px}'+
   '#wk-play .wkp-faces{display:flex;flex:none}#wk-play .wkp-faces img{width:34px;height:34px;border-radius:50%;border:2px solid #111;object-fit:cover;background:#fff}#wk-play .wkp-faces img+img{margin-left:-8px}'+
   '#wk-play .wkp-title{font-size:18px;flex:1}'+
